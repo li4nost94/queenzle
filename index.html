@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#e8f4ff" />
+    <meta
+      name="description"
+      content="Queenzle — Королевское Судоку: расставьте короны по регионам без касаний и повторов в строках и столбцах."
+    />
+    <title>Queenzle — BlockSaga</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <section id="screen-home" class="screen screen--home">
+      <div class="home-inner">
+        <h1 class="home-title">Queenzle</h1>
+        <p class="home-sub">Королевское судоку</p>
+        <button type="button" class="home-play" id="btn-play">Играть</button>
+      </div>
+    </section>
+
+    <section id="screen-game" class="screen screen--game" hidden>
+      <div id="app">
+        <div class="shell">
+          <header class="topbar" aria-label="Статус">
+            <div class="topbar-pill">
+              <span class="stat" aria-label="Монеты"
+                ><span class="stat-ico" aria-hidden="true">🪙</span> <b id="coins">25</b></span
+              >
+              <span class="stat hearts" id="hearts" aria-label="Жизни">❤️❤️❤️</span>
+            </div>
+          </header>
+
+          <div class="level-block">
+            <p class="level-title" id="level-title">Уровень 1</p>
+            <div class="progress-wrap" aria-live="polite">
+              <span class="crown-ico" aria-hidden="true">👑</span>
+              <div class="progress-track">
+                <div class="progress-fill" id="progress-fill"></div>
+                <span class="progress-text" id="progress-text">0/4</span>
+              </div>
+            </div>
+          </div>
+
+          <main class="board-area">
+            <div id="grid" class="grid" role="grid" aria-label="Игровое поле"></div>
+            <p class="hint-line" id="toast" role="status"></p>
+          </main>
+
+          <footer class="footer-banner" id="footer-text">Расставляйте короны</footer>
+
+          <div class="toolbar" role="toolbar" aria-label="Действия">
+            <button type="button" class="tb-btn" id="btn-undo" title="Отменить">↶</button>
+            <button type="button" class="tb-btn" id="btn-redo" title="Повторить">↷</button>
+            <button type="button" class="tb-btn tb-btn--primary" id="btn-check">Проверить</button>
+            <button type="button" class="tb-btn" id="btn-hint" title="Подсказка">💡</button>
+            <button type="button" class="tb-btn" id="btn-next" hidden>Следующий</button>
+          </div>
+
+          <nav class="level-nav" aria-label="Уровни">
+            <button type="button" class="ln-btn" id="btn-prev-level" title="Предыдущий уровень">‹</button>
+            <span class="level-slot" id="level-nav-slot" aria-live="polite">1 / 4</span>
+            <button type="button" class="ln-btn" id="btn-next-level" title="Следующий уровень">›</button>
+          </nav>
+        </div>
+
+        <div id="confetti" class="confetti" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <div id="heart-fx-host" class="heart-fx-host" aria-hidden="true"></div>
+
+    <script src="js/levels-pack.js"></script>
+    <script src="js/game.js"></script>
+  </body>
+</html>
